@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshita Kamlae | AI-ML Student & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0a; --bg2: #111111; --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+    --text: #f0f0ee; --muted: #888884; --accent: #c8f135; --accent2: #b5e020;
+    --card-bg: #131313;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 5%;
+    background: rgba(10,10,10,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    margin-top: 62px; /* nav height */
+    background: var(--accent);
+    padding: 0.85rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .intro-strip-text {
+    color: #0a0a0a;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    max-width: 720px;
+  }
+  .intro-strip-text strong { font-weight: 800; }
+  .intro-strip-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    color: #0a0a0a;
+    border: 1.5px solid rgba(0,0,0,0.25);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  section { padding: 6rem 10%; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3rem; }
+
+  /* ── HERO ── */
+  #hero { min-height: calc(100vh - 62px - 48px); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 10% 6rem; position: relative; overflow: hidden; }
+  .hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(120px, 22vw, 280px); font-weight: 800; color: rgba(255,255,255,0.02); white-space: nowrap; pointer-events: none; letter-spacing: -0.04em; user-select: none; }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; animation: fadeUp 0.6s ease both; }
+  .hero-tag::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--accent); }
+  .hero-name { font-size: clamp(52px, 8vw, 96px); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-name em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .hero-desc { max-width: 500px; color: var(--muted); font-size: 15px; line-height: 1.85; margin-bottom: 2.5rem; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--accent); color: #0a0a0a; padding: 0.75rem 1.8rem; border-radius: 2px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.1s; display: inline-block; }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost { color: var(--muted); padding: 0.75rem 0; font-size: 13px; text-decoration: none; letter-spacing: 0.04em; border-bottom: 1px solid var(--border2); transition: color 0.2s, border-color 0.2s; }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+  .hero-scroll { position: absolute; bottom: 2.5rem; right: 10%; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); writing-mode: vertical-rl; letter-spacing: 0.1em; }
+
+  /* ── ABOUT ── */
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .about-h2 span { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .about-p { color: var(--muted); line-height: 1.85; font-size: 15px; margin-bottom: 1rem; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 2rem; }
+  .stat-item { background: var(--card-bg); padding: 1.5rem; }
+  .stat-num { font-size: 38px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+  .links-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .link-pill { font-family: 'DM Mono', monospace; font-size: 12px; padding: 0.5rem 1rem; border: 1px solid var(--border2); color: var(--muted); text-decoration: none; border-radius: 2px; transition: all 0.2s; }
+  .link-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+  .skills-single { background: var(--card-bg); border: 1px solid var(--border); padding: 2.2rem 2.5rem; }
+  .skill-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .skill-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .project-item { background: var(--card-bg); padding: 2rem 2.5rem; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 2rem; transition: background 0.2s; }
+  .project-item:hover { background: var(--bg3); }
+  .project-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); padding-top: 0.25rem; }
+  .project-title { font-size: 18px; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+  .project-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+  .project-tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 0.25rem 0.6rem; border: 1px solid var(--border2); color: var(--muted); border-radius: 2px; letter-spacing: 0.04em; }
+  .project-link { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 0.3rem; padding-top: 0.25rem; transition: opacity 0.2s; }
+  .project-link:hover { opacity: 0.7; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg2); }
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-date { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); padding-top: 0.2rem; }
+  .exp-role { font-size: 17px; font-weight: 700; margin-bottom: 0.3rem; }
+  .exp-company { color: var(--accent); font-size: 14px; margin-bottom: 0.8rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { color: var(--muted); font-size: 14px; padding: 0.25rem 0 0.25rem 1.2rem; position: relative; line-height: 1.7; }
+  .exp-bullets li::before { content: '↗'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 0.35rem; }
+  .certs-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3.5rem; }
+  .cert-card { border: 1px solid var(--border2); padding: 1.2rem 1.5rem; border-radius: 2px; background: var(--card-bg); flex: 1; min-width: 200px; }
+  .cert-issuer { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .cert-name { font-size: 14px; font-weight: 600; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg2); }
+  .edu-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .edu-item { background: var(--card-bg); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: start; gap: 2rem; }
+  .edu-school { font-size: 16px; font-weight: 700; margin-bottom: 0.3rem; }
+  .edu-degree { color: var(--muted); font-size: 14px; }
+  .edu-meta { text-align: right; flex-shrink: 0; }
+  .edu-year { font-size: 12px; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; }
+  .contact-h2 { font-size: clamp(40px, 7vw, 88px); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 2rem; }
+  .contact-h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .contact-desc { color: var(--muted); margin-bottom: 2.5rem; max-width: 400px; margin-left: auto; margin-right: auto; font-size: 15px; }
+  .contact-email { font-size: clamp(16px, 2.5vw, 22px); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border2); padding-bottom: 0.3rem; transition: border-color 0.2s, color 0.2s; font-family: 'DM Mono', monospace; }
+  .contact-email:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-socials { display: flex; justify-content: center; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
+  .social-link { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .social-link:hover { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 10%; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  @media (max-width: 768px) {
+    section { padding: 5rem 6%; }
+    #hero { padding: 0 6% 5rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .project-item { grid-template-columns: auto 1fr; }
+    .project-link { display: none; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-item { flex-direction: column; gap: 0.5rem; }
+    .edu-meta { text-align: left; }
+    nav { padding: 1rem 5%; }
+    .nav-links { gap: 1rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .intro-strip { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">akshita.kamlae</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <p class="intro-strip-text">
+    <strong>Akshita Kamlae</strong> — Final-year AI-ML student specialising in Machine Learning, NLP, and Knowledge Representation.
+    Building intelligent systems & exploring data-driven solutions that solve real-world problems.
+  </p>
+  <span class="intro-strip-badge">Open to opportunities ↗</span>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">AIML</div>
+  <div class="hero-tag">B.Tech CSE (AI-ML) · Vignan Institute</div>
+  <h1 class="hero-name">Kamlae<br><em>Akshita</em></h1>
+  <p class="hero-desc">
+    AI-ML student building intelligent systems that bridge machine learning and rule-based reasoning —
+    from chatbots and churn predictors to hybrid knowledge engines.
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="mailto:akshitakamlae@gmail.com" class="btn-ghost">akshitakamlae@gmail.com →</a>
+  </div>
+  <div class="hero-scroll">Scroll ↓</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">// about me</p>
+    <h2 class="about-h2">Building the <span>future</span> of intelligent systems</h2>
+    <p class="about-p">Final-year B.Tech student in Computer Science & Engineering (AI-ML) at Vignan Institute of Technology and Science, driven by curiosity about how machines learn and reason.</p>
+    <p class="about-p">I work on ML, NLP, and rule-based AI — turning complex problems into clean, working solutions. From building chatbots to designing Power BI dashboards, I love the full spectrum of applied AI.</p>
+    <p class="about-p">Currently seeking internships and entry-level roles where I can contribute, grow, and keep building.</p>
+  </div>
+  <div>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Internship</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2027</div>
+        <div class="stat-label">Graduating</div>
+      </div>
+    </div>
+    <div class="links-row">
+      <a href="https://github.com/Akshita681" target="_blank" class="link-pill">↗ GitHub</a>
+      <a href="mailto:akshitakamlae@gmail.com" class="link-pill">✉ Email</a>
+      <a href="tel:+919392862915" class="link-pill">☎ +91 9392862915</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">// technical skills</p>
+  <h2 class="section-h2">What I Work With</h2>
+  <div class="skills-single">
+    <div class="skill-row">
+      <span class="skill-chip">Python</span>
+      <span class="skill-chip">HTML / CSS</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">SQL</span>
+      <span class="skill-chip">C</span>
+      <span class="skill-chip">Prolog</span>
+      <span class="skill-chip">NumPy</span>
+      <span class="skill-chip">Pandas</span>
+      <span class="skill-chip">scikit-learn</span>
+      <span class="skill-chip">NLTK</span>
+      <span class="skill-chip">Matplotlib</span>
+      <span class="skill-chip">Flask</span>
+      <span class="skill-chip">Git / GitHub</span>
+      <span class="skill-chip">Power BI</span>
+      <span class="skill-chip">VS Code</span>
+      <span class="skill-chip">Excel</span>
+      <span class="skill-chip">Machine Learning</span>
+      <span class="skill-chip">NLP</span>
+      <span class="skill-chip">Knowledge Representation</span>
+      <span class="skill-chip">Rule-Based Reasoning</span>
+      <span class="skill-chip">Data Analytics</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">// selected work</p>
+  <h2 class="section-h2">Projects</h2>
+  <div class="projects-list">
+
+    <div class="project-item">
+      <span class="project-num">01</span>
+      <div>
+        <div class="project-title">AI College Enquiry Chatbot</div>
+        <p class="project-desc">Web-based AI chatbot built with Python (Flask) that answers college-related queries — admissions, departments, timings, placements. Supports text and voice input via browser speech recognition with real-time intent-based responses.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span><span class="project-tag">Flask</span>
+          <span class="project-tag">HTML/CSS/JS</span><span class="project-tag">NLP</span>
+          <span class="project-tag">Speech Recognition</span>
+        </div>
+      </div>
+      <a href="https://github.com/Akshita681/AI-CHATBOT" target="_blank" class="project-link">↗ GitHub</a>
+    </div>
+
+    <div class="project-item">
+      <span class="project-num">02</span>
+      <div>
+        <div class="project-title">Clickbait Detection System</div>
+        <p class="project-desc">ML and NLP-based system to accurately classify misleading headlines. End-to-end pipeline covering data preprocessing, feature extraction, and model training in Python.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span><span class="project-tag">NLP</span>
+          <span class="project-tag">scikit-learn</span><span class="project-tag">NLTK</span>
+          <span class="project-tag">Text Classification</span>
+        </div>
+      </div>
+      <a href="https://github.com/Akshita681/Akshita681-clickbait_detection" target="_blank" class="project-link">↗ GitHub</a>
+    </div>
+
+    <div class="project-item">
+      <span class="project-num">03</span>
+      <div>
+        <div class="project-title">Customer Churn Prediction</div>
+        <p class="project-desc">Predicts customer churn using Perceptron and Logistic Regression. Applies machine learning to identify at-risk customers, helping businesses retain users proactively.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span><span class="project-tag">Logistic Regression</span>
+          <span class="project-tag">Perceptron</span><span class="project-tag">scikit-learn</span>
+        </div>
+      </div>
+      <a href="https://github.com/Akshita681/customer-churn-prediction" target="_blank" class="project-link">↗ GitHub</a>
+    </div>
+
+    <div class="project-item">
+      <span class="project-num">04</span>
+      <div>
+        <div class="project-title">Customer Segmentation</div>
+        <p class="project-desc">Clusters customers into meaningful segments using unsupervised learning, enabling targeted marketing and personalized product recommendations.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span><span class="project-tag">Clustering</span>
+          <span class="project-tag">Pandas</span><span class="project-tag">Matplotlib</span>
+        </div>
+      </div>
+      <a href="https://github.com/Akshita681/customer_segmentation" target="_blank" class="project-link">↗ GitHub</a>
+    </div>
+
+    <div class="project-item">
+      <span class="project-num">05</span>
+      <div>
+        <div class="project-title">Sales & Revenue Dashboard</div>
+        <p class="project-desc">Interactive Power BI dashboard visualising sales and revenue data with filters, KPIs, and trend analysis to support data-driven business decisions.</p>
+        <div class="project-tags">
+          <span class="project-tag">Power BI</span><span class="project-tag">Data Analytics</span>
+          <span class="project-tag">Data Visualization</span><span class="project-tag">KPI Design</span>
+        </div>
+      </div>
+      <a href="https://github.com/Akshita681/sales-dashboard" target="_blank" class="project-link">↗ GitHub</a>
+    </div>
+
+    <div class="project-item">
+      <span class="project-num">06</span>
+      <div>
+        <div class="project-title">Orchestrated Hybrid Intelligence System</div>
+        <p class="project-desc">Career recommendation system using Prolog, combining ML and rule-based reasoning. Implements forward and backward chaining for intelligent, explainable suggestions based on user interests, skills, and preferences.</p>
+        <div class="project-tags">
+          <span class="project-tag">Prolog</span><span class="project-tag">KRR</span>
+          <span class="project-tag">Rule-Based Reasoning</span><span class="project-tag">Hybrid AI</span>
+          <span class="project-tag">HTML</span>
+        </div>
+      </div>
+      <a href="https://github.com/Akshita681/KRR1-project" target="_blank" class="project-link">↗ GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">// experience</p>
+  <h2 class="section-h2">Internship</h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-date">June 2025 — July 2025</div>
+      <div>
+        <div class="exp-role">Summer Intern</div>
+        <div class="exp-company">Swecha</div>
+        <ul class="exp-bullets">
+          <li>Gained hands-on experience in open-source technologies and collaborative development workflows.</li>
+          <li>Worked on innovative technology projects focused on real-world challenges with scalable solutions.</li>
+          <li>Contributed to the Code Craze project, developing and shipping working features within a team.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-top:4rem;">// certifications</p>
+  <div class="certs-row">
+    <div class="cert-card">
+      <div class="cert-issuer">NPTEL</div>
+      <div class="cert-name">Python Programming</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">IBM</div>
+      <div class="cert-name">Artificial Intelligence</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">LinkedIn Learning</div>
+      <div class="cert-name">Career Skills in Data Analytics</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">// education</p>
+  <h2 class="section-h2">Academic Background</h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">Vignan Institute of Technology and Science</div>
+        <div class="edu-degree">B.Tech — Computer Science & Engineering (AI-ML)</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-year">2023 — 2027</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// let's connect</p>
+  <h2 class="contact-h2">Ready to<br><em>collaborate?</em></h2>
+  <p class="contact-desc">Open to internships, entry-level roles, and interesting AI/ML projects. Let's build something meaningful together.</p>
+  <a href="mailto:akshitakamlae@gmail.com" class="contact-email">akshitakamlae@gmail.com</a>
+  <div class="contact-socials">
+    <a href="https://github.com/Akshita681" target="_blank" class="social-link">GitHub ↗</a>
+    <a href="tel:+919392862915" class="social-link">+91 93928 62915</a>
+    <a href="https://code.swecha.org/Akkiii/code-craze" target="_blank" class="social-link">Swecha ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Kamlae Akshita</span>
+  <span>Hyderabad, Telangana, IN</span>
+</footer>
+
+</body>
+</html>
