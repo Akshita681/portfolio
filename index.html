@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshita Kamlae | AI-ML Student &amp; Developer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg: #ffffff;
+    --bg-soft: #f2fbff;
+    --text: #0f2a3d;
+    --blue: #4fb3e8;
+    --blue-deep: #2a8fc7;
+    --blue-pale: #d7f0fb;
+    --line: #cdeaf7;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--blue-deep);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--blue); color:#fff; }
+
+  a{ color:var(--blue-deep); text-decoration:none; }
+  a:hover{ color:var(--blue); }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{ font-weight:700; font-size:1.05rem; color:var(--text); letter-spacing:-0.02em; }
+  .logo span{ color:var(--blue); }
+  .navlinks{ display:flex; gap:32px; }
+  .navlinks a{ font-size:0.92rem; font-weight:500; color:var(--blue-deep); }
+
+  /* HERO */
+  .hero{
+    padding:96px 0 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--blue-deep);
+    background:var(--blue-pale);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:28px;
+  }
+  .hero-tag::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--blue); display:inline-block;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; } 50%{ opacity:0.35; }
+  }
+
+  h1.name{
+    font-size:clamp(2.8rem, 7vw, 5.2rem);
+    font-weight:700;
+    letter-spacing:-0.03em;
+    color:var(--text);
+    line-height:1.02;
+  }
+  h1.name em{
+    font-style:normal;
+    color:var(--blue);
+  }
+
+  .hero-desc{
+    max-width:560px;
+    margin-top:24px;
+    font-size:1.08rem;
+    color:var(--blue-deep);
+  }
+
+  .hero-cta{ display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; }
+  .btn{
+    padding:13px 26px;
+    border-radius:8px;
+    font-size:0.92rem;
+    font-weight:600;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-solid{ background:var(--blue); color:#fff; }
+  .btn-solid:hover{ transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(79,179,232,0.55); color:#fff; }
+  .btn-outline{ border:1.5px solid var(--blue); color:var(--blue-deep); }
+  .btn-outline:hover{ background:var(--blue-pale); transform:translateY(-2px); }
+
+  .scroll-cue{
+    margin-top:64px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--blue);
+    letter-spacing:0.05em;
+  }
+
+  /* NETWORK SIGNATURE GRAPHIC */
+  .net{
+    position:absolute; top:60px; right:-40px;
+    width:420px; height:420px;
+    opacity:0.9;
+    pointer-events:none;
+  }
+  @media (max-width:900px){ .net{ display:none; } }
+
+  /* SECTIONS */
+  section{ padding:88px 0; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--blue);
+    letter-spacing:0.08em;
+    text-transform:lowercase;
+    margin-bottom:14px;
+  }
+  h2{
+    font-size:clamp(1.7rem,3.4vw,2.5rem);
+    font-weight:700;
+    color:var(--text);
+    letter-spacing:-0.02em;
+    max-width:680px;
+  }
+  h2 em{ font-style:normal; color:var(--blue); }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:56px;
+    margin-top:36px; align-items:start;
+  }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ margin-bottom:16px; font-size:1rem; color:var(--blue-deep); max-width:540px; }
+
+  .stats{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .stat{ border-left:2px solid var(--blue); padding-left:16px; }
+  .stat .num{ font-size:2.2rem; font-weight:700; color:var(--text); font-family:'IBM Plex Mono',monospace; }
+  .stat .lbl{ font-size:0.82rem; color:var(--blue-deep); margin-top:2px; }
+
+  .contact-row{ display:flex; gap:22px; margin-top:28px; flex-wrap:wrap; }
+  .contact-row a{ font-size:0.9rem; font-weight:500; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .contact-row a:hover{ border-color:var(--blue); }
+
+  /* SKILLS */
+  .skill-cloud{ display:flex; flex-wrap:wrap; gap:10px; margin-top:32px; }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.82rem;
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--blue-deep);
+    background:var(--bg-soft);
+    transition:all .15s ease;
+  }
+  .chip:hover{ border-color:var(--blue); background:var(--blue-pale); color:var(--text); }
+
+  /* PROJECTS */
+  .proj{
+    display:grid; grid-template-columns:64px 1fr; gap:24px;
+    padding:32px 0; border-top:1px solid var(--line);
+  }
+  .proj:first-of-type{ border-top:none; }
+  .proj-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem; color:var(--blue); padding-top:4px;
+  }
+  .proj-title{ font-size:1.3rem; font-weight:600; color:var(--text); margin-bottom:8px; }
+  .proj-desc{ color:var(--blue-deep); max-width:620px; font-size:0.96rem; margin-bottom:14px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.74rem;
+    background:var(--blue-pale);
+    color:var(--blue-deep);
+    padding:4px 10px;
+    border-radius:4px;
+  }
+  .proj-link{ font-size:0.86rem; font-weight:600; }
+
+  /* EXPERIENCE */
+  .exp-card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:32px;
+    margin-top:32px;
+    background:var(--bg-soft);
+  }
+  .exp-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .exp-role{ font-size:1.15rem; font-weight:700; color:var(--text); }
+  .exp-org{ color:var(--blue); font-weight:600; }
+  .exp-date{ font-family:'IBM Plex Mono',monospace; font-size:0.82rem; color:var(--blue-deep); }
+  .exp-card ul{ padding-left:20px; }
+  .exp-card li{ margin-bottom:8px; font-size:0.95rem; color:var(--blue-deep); }
+
+  .cert-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px; }
+  @media (max-width:700px){ .cert-grid{ grid-template-columns:1fr; } }
+  .cert{ border:1px solid var(--line); border-radius:10px; padding:22px; }
+  .cert .org{ font-size:0.78rem; font-family:'IBM Plex Mono',monospace; color:var(--blue); margin-bottom:6px; }
+  .cert .title{ font-weight:600; color:var(--text); }
+
+  .edu{ margin-top:36px; }
+  .edu .school{ font-size:1.2rem; font-weight:700; color:var(--text); }
+  .edu .deg{ color:var(--blue-deep); margin-top:4px; }
+  .edu .yrs{ font-family:'IBM Plex Mono',monospace; color:var(--blue); margin-top:8px; font-size:0.85rem; }
+
+  /* CONTACT */
+  .contact-section{ text-align:left; border-bottom:none; }
+  .contact-cta{ display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:32px; margin-top:24px; }
+  .big-email{
+    font-size:clamp(1.4rem,4vw,2.1rem);
+    font-weight:700;
+    color:var(--blue);
+    word-break:break-all;
+  }
+  .footer-links{ display:flex; gap:20px; flex-wrap:wrap; }
+  .footer-links a{
+    font-size:0.88rem; font-weight:600;
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:8px;
+  }
+  .footer-links a:hover{ background:var(--blue-pale); border-color:var(--blue); }
+
+  footer{
+    padding:32px;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--blue);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">akshita<span>.</span>kamlae</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero wrap">
+  <svg class="net" viewBox="0 0 400 400" fill="none">
+    <g stroke="#4fb3e8" stroke-width="1" opacity="0.5">
+      <line x1="60" y1="80" x2="180" y2="140"/>
+      <line x1="180" y1="140" x2="320" y2="90"/>
+      <line x1="180" y1="140" x2="140" y2="260"/>
+      <line x1="140" y1="260" x2="280" y2="300"/>
+      <line x1="140" y1="260" x2="60" y2="340"/>
+      <line x1="280" y1="300" x2="340" y2="220"/>
+      <line x1="320" y1="90" x2="340" y2="220"/>
+    </g>
+    <g fill="#4fb3e8">
+      <circle cx="60" cy="80" r="5"/>
+      <circle cx="180" cy="140" r="7"/>
+      <circle cx="320" cy="90" r="5"/>
+      <circle cx="140" cy="260" r="7"/>
+      <circle cx="280" cy="300" r="5"/>
+      <circle cx="60" cy="340" r="5"/>
+      <circle cx="340" cy="220" r="5"/>
+    </g>
+  </svg>
+
+  <div class="hero-tag">Open to opportunities ↗</div>
+
+  <div class="mono" style="font-size:0.85rem; color:var(--blue-deep); margin-bottom:10px;">
+    AIML · B.Tech CSE (AI-ML) · Vignan Institute of Technology and Science
+  </div>
+
+  <h1 class="name">Kamlae<br><em>Akshita</em></h1>
+
+  <p class="hero-desc">
+    AI-ML student building intelligent systems that bridge machine learning and rule-based reasoning —
+    from chatbots and churn predictors to hybrid knowledge engines.
+  </p>
+
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="#projects">View Projects</a>
+    <a class="btn btn-outline" href="mailto:akshitakamlae@gmail.com">akshitakamlae@gmail.com →</a>
+  </div>
+
+  <div class="scroll-cue">Scroll ↓</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">// about me</div>
+    <h2>Building the future of <em>intelligent systems</em></h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Final-year B.Tech student in Computer Science &amp; Engineering (AI-ML) at Vignan Institute of Technology and Science, driven by curiosity about how machines learn and reason.</p>
+        <p>I work on ML, NLP, and rule-based AI — turning complex problems into clean, working solutions. From building chatbots to designing Power BI dashboards, I love the full spectrum of applied AI.</p>
+        <p>Currently seeking internships and entry-level roles where I can contribute, grow, and keep building.</p>
+        <div class="contact-row">
+          <a href="https://github.com/Akshita681">↗ GitHub</a>
+          <a href="mailto:akshitakamlae@gmail.com">✉ Email</a>
+          <a href="tel:+919392862915">☎ +91 9392862915</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">6+</div><div class="lbl">Projects Built</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">Certifications</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Internship</div></div>
+        <div class="stat"><div class="num">2027</div><div class="lbl">Graduating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// technical skills</div>
+    <h2>What I Work <em>With</em></h2>
+    <div class="skill-cloud">
+      <span class="chip">Python</span><span class="chip">HTML / CSS</span><span class="chip">JavaScript</span>
+      <span class="chip">SQL</span><span class="chip">C</span><span class="chip">Prolog</span>
+      <span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span>
+      <span class="chip">NLTK</span><span class="chip">Matplotlib</span><span class="chip">Flask</span>
+      <span class="chip">Git / GitHub</span><span class="chip">Power BI</span><span class="chip">VS Code</span>
+      <span class="chip">Excel</span><span class="chip">Machine Learning</span><span class="chip">NLP</span>
+      <span class="chip">Knowledge Representation</span><span class="chip">Rule-Based Reasoning</span><span class="chip">Data Analytics</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// selected work</div>
+    <h2>Projects</h2>
+
+    <div class="proj">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">AI College Enquiry Chatbot</div>
+        <div class="proj-desc">Web-based AI chatbot built with Python (Flask) that answers college-related queries — admissions, departments, timings, placements. Supports text and voice input via browser speech recognition with real-time intent-based responses.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS/JS</span><span class="tag">NLP</span><span class="tag">Speech Recognition</span></div>
+        <a class="proj-link" href="https://github.com/Akshita681/AI-CHATBOT">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">Clickbait Detection System</div>
+        <div class="proj-desc">ML and NLP-based system to accurately classify misleading headlines. End-to-end pipeline covering data preprocessing, feature extraction, and model training in Python.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">scikit-learn</span><span class="tag">NLTK</span><span class="tag">Text Classification</span></div>
+        <a class="proj-link" href="https://github.com/Akshita681/Akshita681-clickbait_detection">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">Customer Churn Prediction</div>
+        <div class="proj-desc">Predicts customer churn using Perceptron and Logistic Regression. Applies machine learning to identify at-risk customers, helping businesses retain users proactively.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Logistic Regression</span><span class="tag">Perceptron</span><span class="tag">scikit-learn</span></div>
+        <a class="proj-link" href="https://github.com/Akshita681/customer-churn-prediction">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-title">Customer Segmentation</div>
+        <div class="proj-desc">Clusters customers into meaningful segments using unsupervised learning, enabling targeted marketing and personalized product recommendations.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Clustering</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div>
+        <a class="proj-link" href="https://github.com/Akshita681/customer_segmentation">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">05</div>
+      <div>
+        <div class="proj-title">Sales &amp; Revenue Dashboard</div>
+        <div class="proj-desc">Interactive Power BI dashboard visualising sales and revenue data with filters, KPIs, and trend analysis to support data-driven business decisions.</div>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Data Analytics</span><span class="tag">Data Visualization</span><span class="tag">KPI Design</span></div>
+        <a class="proj-link" href="https://github.com/Akshita681/sales-dashboard">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">06</div>
+      <div>
+        <div class="proj-title">Orchestrated Hybrid Intelligence System</div>
+        <div class="proj-desc">Career recommendation system using Prolog, combining ML and rule-based reasoning. Implements forward and backward chaining for intelligent, explainable suggestions based on user interests, skills, and preferences.</div>
+        <div class="tags"><span class="tag">Prolog</span><span class="tag">KRR</span><span class="tag">Rule-Based Reasoning</span><span class="tag">Hybrid AI</span><span class="tag">HTML</span></div>
+        <a class="proj-link" href="https://github.com/Akshita681/KRR1-project">↗ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// experience</div>
+    <h2>Internship</h2>
+    <div class="exp-card">
+      <div class="exp-head">
+        <div>
+          <div class="exp-role">Summer Intern</div>
+          <div class="exp-org">Swecha</div>
+        </div>
+        <div class="exp-date">June 2025 — July 2025</div>
+      </div>
+      <ul>
+        <li>Gained hands-on experience in open-source technologies and collaborative development workflows.</li>
+        <li>Worked on innovative technology projects focused on real-world challenges with scalable solutions.</li>
+        <li>Contributed to the Code Craze project, developing and shipping working features within a team.</li>
+      </ul>
+    </div>
+
+    <div class="eyebrow" style="margin-top:56px;">// certifications</div>
+    <div class="cert-grid">
+      <div class="cert"><div class="org">NPTEL</div><div class="title">Python Programming</div></div>
+      <div class="cert"><div class="org">IBM</div><div class="title">Artificial Intelligence</div></div>
+      <div class="cert"><div class="org">LinkedIn Learning</div><div class="title">Career Skills in Data Analytics</div></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:56px;">// education</div>
+    <h2 style="font-size:1.5rem;">Academic Background</h2>
+    <div class="edu">
+      <div class="school">Vignan Institute of Technology and Science</div>
+      <div class="deg">B.Tech — Computer Science &amp; Engineering (AI-ML)</div>
+      <div class="yrs">2023 — 2027</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="eyebrow">// let's connect</div>
+    <h2>Ready to <em>collaborate?</em></h2>
+    <p style="max-width:540px; margin-top:16px; color:var(--blue-deep);">
+      Open to internships, entry-level roles, and interesting AI/ML projects. Let's build something meaningful together.
+    </p>
+
+    <div class="contact-cta">
+      <a class="big-email" href="mailto:akshitakamlae@gmail.com">akshitakamlae@gmail.com</a>
+      <div class="footer-links">
+        <a href="https://github.com/Akshita681">GitHub ↗</a>
+        <a href="tel:+919392862915">+91 93928 62915</a>
+        <a href="https://code.swecha.org/Akkiii/code-craze">Swecha ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Kamlae Akshita — Hyderabad, Telangana, IN</footer>
+
+</body>
+</html>
